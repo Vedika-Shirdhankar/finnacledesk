@@ -82,3 +82,31 @@ This helps me understand how quickly the application responds and monitor its AI
 8.
 
 I built FinnacleDesk, a Finance Help Desk application that helps employees get answers to their queries. In Module 1, I connected the application to Gemini and implemented token tracking, response-time tracking, and automatic retries.
+
+
+MODULE 2:
+
+2.
+
+I use RAG to make answers handbook-based. Chroma retrieves relevant rules, and Gemini generates an answer using those passages. I implemented found_rule_ids() to ensure that only rule IDs actually retrieved are displayed as sources. For example, FIN-099 cannot appear as a valid source if it wasn't found during the search.
+
+
+6.
+
+I use embeddings and vector search. Handbook rules and user questions are converted into numerical vectors. Chroma retrieves the five closest passages using cosine distance. This helps find relevant information based on meaning, even when the wording is different.
+
+7.
+
+I use LangSmith to monitor tokens, latency and cost. My latest dashboard shows:
+- 22 traces, 21 successful.
+- P50 latency: 1.14 seconds.
+- P99 latency: 4.55 seconds.
+- Total tokens: 4.4K.
+- Total cost: less than $0.01.
+
+8.
+
+I built FinnacleDesk, a Finance Help Desk application.
+- Module 1: Gemini integration, token tracking and retry handling.
+- Module 2: RAG implementation using Chroma and handbook search.
+I used Kiro to follow a structured development workflow, reviewed the generated code, ran tests and maintained Git commits and tags for each module.
