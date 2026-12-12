@@ -35,11 +35,46 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
+MODULE 1
+
 1.
-2.
-3.
+
+FinnacleDesk is a Finance Help Desk application. We have divided it into different files so that each file handles a particular task.
+
+When a user asks something on the chat page, main.py runs the application and handler.py handles the user's question. Then it calls gemini_client.py, which sends the question to Gemini and gets the response.
+
+We kept everything separate because it makes the code easier to manage, understand, and test. Also, if we need to make changes, we can work on one part without affecting the whole application.
+
 4.
+
+Sometimes the Gemini API might fail or not respond properly. In that case, our application automatically tries again, up to 3 times.
+
+We use something called exponential backoff. It simply means that we increase the waiting time after each failure.
+
+First failure – wait for 1 second.
+
+Second failure – wait for 2 seconds.
+
+Third attempt – our final try.
+
+If it still fails, we raise an error so the application can handle it properly instead of crashing.
+
+During my testing, the first attempt failed with a 503 error, but the second attempt worked successfully.
+  
 5.
-6.
+We send the employee's question along with some system instructions to Gemini. These instructions help the model understand what kind of response it should give.
+
+We keep our API key safely inside the .env file and access it using an environment variable. We don't print or expose it anywhere in the application.
+
+
 7.
-8.
+
+I used LangSmith to monitor AI calls, token usage, response time, and cost.
+
+According to my dashboard, there were 8 AI calls in the last 7 days. Out of these, 7 succeeded and 1 failed, giving an error rate of 13%.
+
+The median response time was 1.81 seconds, while the 99th percentile response time was 3.11 seconds. The total token usage was 485 tokens, and the total cost was less than $0.01 for all 8 calls.
+
+In one individual test, the response used 81 tokens and took 1.8 seconds.
+
+This helps me understand how quickly the application responds and monitor its AI usage and cost.
