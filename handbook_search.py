@@ -67,7 +67,23 @@ def search(question: str) -> List[dict]:
     with rule_id, title, text and source (from the passage's metadata), and score: how close it is,
     from 0 to 1, which is 1 minus the cosine distance Chroma returns.
     """
-    raise NotImplementedError("Module 2: fill in search()")
+    vector = embed_question(question)
+    collection = open_collection()
+    result = collection.query(
+        query_embeddings=[vector],
+        n_results=TOP_K,
+        include=["metadatas", "distances"],
+    )
+    passages = []
+    for meta, distance in zip(result["metadatas"][0], result["distances"][0]):
+        passages.append({
+            "rule_id": meta["rule_id"],
+            "title": meta["title"],
+            "text": meta["text"],
+            "source": meta["source"],
+            "score": max(0.0, 1.0 - distance),
+        })
+    return passages
 
 
 def found_rule_ids(reply: str, passages: List[dict]) -> List[str]:
@@ -76,4 +92,11 @@ def found_rule_ids(reply: str, passages: List[dict]) -> List[str]:
     A rule ID the search didn't find (for example a made-up FIN-099) is never in the list, so the desk
     never shows it as a source.
     """
-    raise NotImplementedError("Module 2: fill in found_rule_ids()")
+    found = {p["rule_id"] for p in passages}
+    seen = set()
+    ordered = []
+    for rule_id in RULE_ID.findall(reply):
+        if rule_id in found and rule_id not in seen:
+            ordered.append(rule_id)
+            seen.add(rule_id)
+    return ordered
