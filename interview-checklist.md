@@ -78,3 +78,7 @@ The median response time was 1.81 seconds, while the 99th percentile response ti
 In one individual test, the response used 81 tokens and took 1.8 seconds.
 
 This helps me understand how quickly the application responds and monitor its AI usage and cost.
+
+8.
+
+I built FinnacleDesk, a Finance Help Desk application that helps employees get answers to their queries. In Module 1, I connected the application to Gemini and implemented token tracking, response-time tracking, and automatic retries.
