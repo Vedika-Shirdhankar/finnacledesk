@@ -88,25 +88,22 @@ MODULE 2:
 
 2.
 
-I use RAG to make answers handbook-based. Chroma retrieves relevant rules, and Gemini generates an answer using those passages. I implemented found_rule_ids() to ensure that only rule IDs actually retrieved are displayed as sources. For example, FIN-099 cannot appear as a valid source if it wasn't found during the search.
+I use RAG to ground Gemini's answers in the Finance handbook. Chroma retrieves relevant passages, and found_rule_ids() ensures that only rule IDs actually found during retrieval are displayed as sources. For example, FIN-099 cannot be displayed as a valid source if it wasn't retrieved.
 
 
 6.
 
-I use embeddings and vector search. Handbook rules and user questions are converted into numerical vectors. Chroma retrieves the five closest passages using cosine distance. This helps find relevant information based on meaning, even when the wording is different.
+I use embeddings and vector search. Handbook rules and user questions are converted into numerical vectors. Chroma retrieves the five closest passages using cosine distance. This allows the system to find relevant information based on meaning rather than exact keyword matching.
 
 7.
 
-I use LangSmith to monitor tokens, latency and cost. My latest dashboard shows:
-- 22 traces, 21 successful.
-- P50 latency: 1.14 seconds.
-- P99 latency: 4.55 seconds.
-- Total tokens: 4.4K.
-- Total cost: less than $0.01.
+I monitor cost and performance using LangSmith. In one example, handbook retrieval took 1.5 seconds, Gemini took 920 milliseconds, and the complete response took 2.4 seconds. Gemini used 400 tokens and made one AI call.
+
+My seven-day LangSmith dashboard showed 22 traces, 4.4K total tokens, P50 latency of 1.14 seconds, P99 latency of 4.55 seconds and total cost below $0.01.
 
 8.
 
 I built FinnacleDesk, a Finance Help Desk application.
-- Module 1: Gemini integration, token tracking and retry handling.
-- Module 2: RAG implementation using Chroma and handbook search.
-I used Kiro to follow a structured development workflow, reviewed the generated code, ran tests and maintained Git commits and tags for each module.
+- Module 1: Gemini integration, token tracking, latency tracking and retry handling.
+- Module 2: RAG implementation using handbook splitting, Chroma vector search and source validation.
+I used Kiro for structured development, reviewed its plans and generated code, ran automated tests and maintained Git commits and tags for each module.
