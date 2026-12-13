@@ -205,15 +205,15 @@ For example, if the meal limit is ₹2,000 and someone submits a claim for ₹48
 
 We use LangSmith to monitor our AI application's performance, cost and response time.
 According to our dashboard for the last 7 days:
-- **Total traces:** 78
-- **Successful traces:** 64
-- **Failed traces:** 14
-- **Error rate:** 18%
-- **Total cost:** $0.01
-- **Total tokens:** 21.5K
-- **P50 latency:** 1.58 seconds
-- **P99 latency:** 15.72 seconds
-- **Model used:** Gemini 3.5 Flash Lite.
+- Total traces: 78
+- Successful traces: 64
+- Failed traces: 14
+- Error rate: 18%
+- Total cost: $0.01
+- Total tokens: 21.5K
+- P50 latency: 1.58 seconds
+- P99 latency: 15.72 seconds
+- Model used: Gemini 3.5 Flash Lite.
 The P50 latency means that 50% of responses took around 1.58 seconds or less, while P99 means that 99% took around 15.72 seconds or less.
 The total cost is approximately one cent for the recorded traces. We use these metrics to understand how fast and cost-effective our application is and where we can improve it.
 
