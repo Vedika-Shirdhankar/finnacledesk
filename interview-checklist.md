@@ -107,3 +107,51 @@ I built FinnacleDesk, a Finance Help Desk application.
 - Module 1: Gemini integration, token tracking, latency tracking and retry handling.
 - Module 2: RAG implementation using handbook splitting, Chroma vector search and source validation.
 I used Kiro for structured development, reviewed its plans and generated code, ran automated tests and maintained Git commits and tags for each module.
+
+
+MODULE 3:
+
+1.
+One part of the architecture is the claims tool. When an employee asks about their expense claims, the AI agent calls get_my_expense_claims(). This tool identifies the employee, reads their claims from the CSV file, filters the records and returns them in JSON format.
+We use separate components because each has a specific responsibility, making the system easier to maintain, test and modify.
+
+3.
+The agent is not allowed to access another employee's expense claims. I enforced this by creating an empty Pydantic input model, which prevents users from passing an employee ID manually.
+Instead, the employee ID is obtained from the system context using asker_id_from(ctx). The tool then filters the CSV records using that ID and returns only the matching claims.
+If the employee ID is missing, the tool raises an error instead of returning data.
+
+5.
+Our project uses dummy expense data. In Module 3a, the tool reads the CSV file, filters claims based on the authenticated employee ID and returns the matching records as JSON.
+The employee ID comes from the system context, not from the user's chat message. This prevents users from manipulating the employee identity.
+API keys are stored securely in the .env file rather than being hardcoded.
+
+6.
+In Module 3a, I used:
+List: To store multiple expense claims.
+Dictionary: To represent individual claims using key-value pairs.
+Filtering: To retrieve only claims belonging to the authenticated employee.
+Sorting: To arrange claims by submission date, with the newest first.
+JSON: To return the results in a structured format.
+Time complexity:
+Reading CSV: O(n)
+Filtering: O(n)
+Sorting: O(k log k)
+Here, n represents the total number of claims and k represents the number of claims belonging to the employee.
+
+7.
+The claims tool itself does not make an external AI API call. It reads a local CSV file, filters and sorts the records, and returns JSON.
+However, the returned data is passed to the AI model to generate a response. More claims can increase token usage and response time.
+The exact cost and latency can be checked using LangSmith traces and the evaluation report.
+
+8.
+In Module 3a, I implemented an MCP tool called get_my_expense_claims().
+My implementation included:
+Creating GetMyExpenseClaimsInput using Pydantic.
+Defining the claims retrieval tool using @mcp.tool().
+Retrieving the employee ID using asker_id_from(ctx).
+Reading expense records from expense_claims.csv using csv.DictReader().
+Filtering records based on the employee ID.
+Converting expense amounts into floating-point numbers.
+Sorting claims by submission date in descending order.
+Returning the results using json.dumps().\
+I also tested the implementation with different employee IDs to verify that each employee receives only their own claims.
