@@ -155,3 +155,28 @@ Converting expense amounts into floating-point numbers.
 Sorting claims by submission date in descending order.
 Returning the results using json.dumps().\
 I also tested the implementation with different employee IDs to verify that each employee receives only their own claims.
+
+
+
+MODULE 3b
+
+1.
+Module 3b adds another layer to the claims workflow. The AI agent uses the available tools to handle the employee's request. We keep the responsibilities separate so that fetching information and performing actions are not mixed together. This makes the system easier to manage and debug.
+
+3.
+The agent cannot freely approve or modify expense claims. It has to follow the rules defined in the backend. We also restrict the number of tool calls to four to prevent unnecessary repeated actions. Important decisions are handled through controlled backend logic rather than blindly trusting the AI.
+
+6.
+We use:
+Lists: To store multiple records.
+Dictionaries: To manage claim details.
+Conditional statements: To check whether a claim meets the required conditions.
+Filtering: To retrieve relevant records.
+Function calls: To divide the workflow into smaller tasks.
+These make the workflow easier to understand and maintain.
+
+7.
+Module 3b may require two or three AI calls because the agent needs to process the request, use the required tools and then generate the final response. Each additional AI call adds some token usage, cost and processing time. We monitor this using LangSmith.
+
+8.
+In Module 3b, I worked on extending the claims workflow and connecting the required tools with the AI agent. The main focus was making sure that the agent follows the defined workflow instead of performing actions without restrictions. I also considered tool-call limits and backend validation to keep the process controlled.
