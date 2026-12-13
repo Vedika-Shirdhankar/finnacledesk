@@ -11,7 +11,7 @@ from typing import Annotated
 
 from dotenv import load_dotenv
 from mcp.server.fastmcp import Context, FastMCP
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 import handbook_search
 
@@ -34,6 +34,11 @@ class SearchHandbookInput(BaseModel):
     question: str = Field(min_length=1, max_length=500)
 
 
+class GetMyExpenseClaimsInput(BaseModel):
+    """The checked input of get_my_expense_claims: no fields, so the model cannot name an employee."""
+    model_config = ConfigDict(extra="forbid")
+
+
 @mcp.tool()
 def search_handbook(
     question: Annotated[str, Field(min_length=1, max_length=500,
@@ -52,3 +57,54 @@ def search_handbook(
 
 
 # Module 3a: add the get_my_expense_claims tool below this line.
+
+@mcp.tool()
+def get_my_expense_claims(ctx: Context) -> str:
+    """Get the expense claims of the employee who is asking.
+
+    Takes no input. The asker's identity comes from the system, not from the AI model.
+    Returns: a JSON list of the asker's expense claims, newest first (sorted by submission date).
+    Each claim has: claim_id, employee_id, expense_date (YYYY-MM-DD), vendor, category,
+    amount (in rupees), status, decided_by (who approved/rejected, or empty if pending),
+    and submitted_on (YYYY-MM-DD).
+    """
+    import csv
+    from pathlib import Path
+
+    # Step 3: Check for the asker and log the call
+    asker_id = asker_id_from(ctx)
+    if asker_id is None:
+        raise ValueError("No asker ID provided in request metadata")
+    logger.info("get_my_expense_claims called by %s", asker_id)
+
+    # Step 4: Read the CSV
+    csv_path = Path(__file__).parent.parent / "data" / "expense_claims.csv"
+    if not csv_path.exists():
+        raise FileNotFoundError(f"Claims data not found: {csv_path}")
+    
+    with open(csv_path, encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        all_claims = list(reader)
+
+    # Step 5: Filter, convert, and sort
+    claims = []
+    for row in all_claims:
+        if row["employee_id"] == asker_id:
+            claims.append({
+                "claim_id": row["claim_id"],
+                "employee_id": row["employee_id"],
+                "expense_date": row["expense_date"],
+                "vendor": row["vendor"],
+                "category": row["category"],
+                "amount": float(row["amount"]),
+                "status": row["status"],
+                "decided_by": row["decided_by"],
+                "submitted_on": row["submitted_on"],
+            })
+    
+    # Sort by submitted_on descending (newest first)
+    claims.sort(key=lambda c: c["submitted_on"], reverse=True)
+
+    # Step 6: Return as JSON
+    return json.dumps(claims, ensure_ascii=False)
+
