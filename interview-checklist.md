@@ -222,3 +222,18 @@ The total cost is approximately one cent for the recorded traces. We use these m
 In Module 4, I worked on the expense claim evaluation process. The system checks submitted claims against company policies before deciding whether they can be automatically approved or need manager review.
 For example, when Sneha submitted a ₹48,000 banquet receipt, the system detected that it exceeded the meal limit and flagged suspicious instructions embedded in the receipt. Instead of approving it, the system sent it for manager review.
 The main focus is to make sure claims are checked against actual company policies rather than blindly trusting the receipt or the AI's interpretation.
+
+Module 5.
+
+3. 
+
+The agent cannot approve an expense claim just because the AI thinks it is valid. The claim has to go through the defined checks first. The backend decides whether the claim can be approved or needs manager approval. This ensures that important financial decisions are not left entirely to the AI.
+
+ 6.
+
+We use conditional statements to check the claim against different conditions. Based on the results, the system decides what should happen next.
+We also use dictionaries to store claim details and lists to manage multiple records and check results.
+
+8.
+
+In Module 5, the focus is on the claim decision and approval process. The system evaluates the claim and determines whether it can proceed automatically or needs manager approval. This makes sure that claims requiring human verification are not approved blindly by the AI.
