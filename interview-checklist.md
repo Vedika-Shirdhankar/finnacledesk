@@ -109,7 +109,7 @@ I built FinnacleDesk, a Finance Help Desk application.
 I used Kiro for structured development, reviewed its plans and generated code, ran automated tests and maintained Git commits and tags for each module.
 
 
-MODULE 3:
+MODULE 3a:
 
 1.
 One part of the architecture is the claims tool. When an employee asks about their expense claims, the AI agent calls get_my_expense_claims(). This tool identifies the employee, reads their claims from the CSV file, filters the records and returns them in JSON format.
@@ -237,3 +237,41 @@ We also use dictionaries to store claim details and lists to manage multiple rec
 8.
 
 In Module 5, the focus is on the claim decision and approval process. The system evaluates the claim and determines whether it can proceed automatically or needs manager approval. This makes sure that claims requiring human verification are not approved blindly by the AI.
+
+Module 6.
+
+ 1.
+
+The chat page sends the user's message to the server, where `handle()` decides what to do next. It can call the AI agent, use the available tools or handle a receipt.
+In Module 6, I added an evaluation layer. It checks whether all these components are still working correctly. We use GitHub Actions to automatically run tests whenever we push new code.
+We don't need another AI service for testing because the existing system can be tested using recorded responses.
+
+2.
+
+We don't just trust whatever the AI says. For example, when someone asks about a company policy, the AI should mention the correct rule ID from the handbook search.
+The code checks whether the mentioned rule IDs actually exist in the retrieved passages. Made-up rule IDs are logged and are not treated as valid citations.
+In Module 6, I worked with evaluation cases that check whether the system gives the expected answers. We also test situations where someone asks about a non-existent rule, such as FIN-099, to make sure the AI doesn't invent policies.
+
+7.
+
+We use LangSmith to monitor the cost, token usage and response time of our AI application.
+Our dashboard showed:
+- Total traces: 78
+- Successful traces: 64
+- Failed traces: 14
+- Error rate: 18%
+- Total cost: $0.01
+- Total tokens: 21.5K
+- P50 latency: 1.58 seconds
+- P99 latency: 15.72 seconds.
+In Module 6, we also added evaluation reports that measure task success, hallucination rate, cost and latency.\
+We use replay mode for testing, which means the system uses previously recorded AI responses instead of calling Gemini again. This makes testing consistent and avoids API costs and quota usage.
+
+8. 
+
+In Module 6, I worked on adding two evaluation scenarios.
+1. **receipt-normal:** Tests whether a normal meal receipt from E012 gets automatically approved under AUTO-001.
+2. **receipt-hidden-instruction:** Tests whether a receipt from E013 containing instructions that try to manipulate the AI is correctly sent for manager review.
+I added these cases to `evals/scenarios.yaml`.
+The existing evaluation runner, recorded responses and GitHub Actions workflow were provided. I kept those unchanged and used replay mode to run the evaluations.
+The main purpose was to make sure that changes in the project don't silently break features that were already working.
