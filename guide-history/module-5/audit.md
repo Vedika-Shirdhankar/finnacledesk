@@ -238,3 +238,8 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** (implicit approval through completion)
 **Done:** Implemented all four functions in links.py. Added imports (hmac, hashlib, re). All tests pass: pytest tests/test_module5.py (9 passed), pytest (59 passed), approvals.py list shows waiting claim with links, approvals.py decide recorded approval and detected second click as already recorded, check.py all 9 checks passed.
 **Decision:** Code and tests complete, ready for finish stage.
+
+## Finish, 2026-12-14T10:42:20Z
+**Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 5: the manager decides"."
+**Done:** Updated guide-state.md and audit.md. Staged all files with git add -A. Key check found no keys in staged files (exit code 1 means no matches). Verified data/approval.key is in .gitignore. Staged files: guide-docs/audit.md, guide-docs/build/plans/code-generation-plan.md, guide-docs/discover/plans/execution-plan.md, guide-docs/discover/requirements/requirement-verification-questions.md, guide-docs/discover/requirements/requirements.md, guide-docs/guide-state.md, and links.py (modified). Committed with message "Module 5: the manager decides".
+**Decision:** Module 5 complete.
